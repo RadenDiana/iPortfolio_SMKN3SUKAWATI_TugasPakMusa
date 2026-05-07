@@ -1,0 +1,76 @@
+-- ==========================================
+-- CREATE DATABASE
+-- ==========================================
+CREATE DATABASE IF NOT EXISTS db_smkn3sukawati;
+USE db_smkn3sukawati;
+
+-- ==========================================
+-- TABEL: akun
+-- ==========================================
+CREATE TABLE akun (
+    id_akun INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    level TINYINT NOT NULL DEFAULT 1 COMMENT '1=Op.Siswa, 2=Op.Kelas, 3=Admin',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ==========================================
+-- TABEL: kelas
+-- ==========================================
+CREATE TABLE kelas (
+    id_kelas INT AUTO_INCREMENT PRIMARY KEY,
+    nama_kelas VARCHAR(50) NOT NULL,
+    jurusan VARCHAR(100) NOT NULL,
+    tahun_ajaran VARCHAR(20) NOT NULL,
+    wali_kelas VARCHAR(100) DEFAULT NULL,
+    kapasitas INT DEFAULT 0
+) ENGINE=InnoDB;
+
+-- ==========================================
+-- TABEL: siswa
+-- ==========================================
+CREATE TABLE siswa (
+    id_siswa INT AUTO_INCREMENT PRIMARY KEY,
+    nis VARCHAR(20) NOT NULL UNIQUE,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    kelas VARCHAR(10) NOT NULL COMMENT 'X, XI, XII',
+    jurusan VARCHAR(100) NOT NULL,
+    tempat_lahir VARCHAR(100) DEFAULT NULL,
+    tanggal_lahir DATE DEFAULT NULL,
+    jenis_kelamin ENUM('Laki-laki', 'Perempuan') NOT NULL,
+    alamat TEXT DEFAULT NULL,
+    no_hp VARCHAR(20) DEFAULT NULL,
+    email VARCHAR(100) DEFAULT NULL,
+    tahun_masuk YEAR DEFAULT NULL,
+    status ENUM('Aktif', 'Alumni') DEFAULT 'Aktif'
+) ENGINE=InnoDB;
+
+-- ==========================================
+-- TABEL: galeri
+-- ==========================================
+CREATE TABLE galeri (
+    id_galeri INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(150) NOT NULL,
+    deskripsi TEXT DEFAULT NULL,
+    kategori VARCHAR(50) NOT NULL COMMENT 'Acara, Kegiatan, Kunjungan',
+    file_gambar VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;
+
+-- ==========================================
+-- TABEL: berita
+-- ==========================================
+CREATE TABLE berita (
+    id_berita INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(255) NOT NULL,
+    isi_berita TEXT NOT NULL,
+    penulis VARCHAR(100) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ==========================================
+-- DATA AWAL: AKUN ADMIN (Password: admin123)
+-- ==========================================
+INSERT INTO akun (username, password, nama_lengkap, level) VALUES 
+('admin', '0192023a7bbd73250516f069df18b500', 'Administrator', 3);
